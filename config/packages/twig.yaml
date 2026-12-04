@@ -1,0 +1,9 @@
+twig:
+    default_path: '%kernel.project_dir%/templates'
+    globals:
+        # the value is the service's id
+        ADR_AGREG: '%env(ADR_AGREG)%'
+
+when@test:
+    twig:
+        strict_variables: true

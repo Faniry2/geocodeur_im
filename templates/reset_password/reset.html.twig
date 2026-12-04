@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{#{% block title %}Reset your password{% endblock %}#}
+
+{% block body %}
+ 
+    <div class="container-fluid" style="text-align:center; margin-top:30px;">
+        <h1 class="display-5" style="margin-bottom:20px;">Réinitialiser votre mot de passe</h1>
+    </div>
+
+    {{ form_start(resetForm) }}
+        {{ form_row(resetForm.plainPassword) }}
+        <button class="button1">Réinitialiser mot de passe</button>
+    {{ form_end(resetForm) }}
+
+{% endblock %}

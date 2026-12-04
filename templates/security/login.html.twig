@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+
+
+{% block body %}
+
+    <div class="container-fluid" style="text-align:center; margin-top:30px;">
+        <h1 class="display-5" style="margin-bottom:20px;">S'identifier</h1>
+        <p class="lead">Identifiez-vous pour profiter de toutes les fonctionnalités de geocodeur.com</p>
+    </div>
+
+    <div class="container-fluid" id="greenzone" style="margin-top:40px;">
+        <form method="post">
+            {% if error %}
+                <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+            {% endif %}
+            {% if app.user %}
+                <div class="mb-3">
+                    You are logged in as {{ app.user.username }}, <a href="{{ path('app_logout') }}">Logout</a>
+                </div>
+            {% endif %}
+
+            <div style="width:400px; margin:auto; margin-top:15px;">
+                    <label for="inputEmail" class="form-label lead">Email</label>
+                    <input type="text" class="form-control" id="email" name="email" value="{{ last_username }}" autocomplete="email" required autofocus>
+            </div>
+            <div style="width:400px; margin:auto; margin-top:15px;">
+                <label for="inputPassword" class="form-label lead">Mot de passe</label>
+                <input type="password" class="form-control" id="password" name="password" value="" autocomplete="current-password" required>
+            </div>
+
+{#            <label for="inputEmail">Email</label>#}
+{#            <input type="email" value="{{ last_username }}" name="email" id="inputEmail" class="form-control" autocomplete="email" required autofocus>#}
+{#            <label for="inputPassword">Password</label>#}
+{#            <input type="password" name="password" id="inputPassword" class="form-control" autocomplete="current-password" required>#}
+            <input type="hidden" name="_csrf_token"  value="{{ csrf_token('authenticate') }}">
+            <div style="margin-top:15px; margin-bottom:15px">
+                <a class="lead" href="{{ path('app_forgot_password_request') }}" >Mot de passe oublié ?</a>
+            </div>
+            <button class="button1" type="submit" style="margin-bottom:15px">Valider</button>
+
+        </form>
+
+    </div>
+
+    <div class="clear"></div>
+
+{% endblock %}

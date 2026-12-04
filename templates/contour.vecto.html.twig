@@ -1,0 +1,389 @@
+{% extends 'base.html.twig' %}
+
+{% block javascripts %}
+    <script type="text/javascript">
+
+        // Active Class for Menu Butttons
+        $(document).ready(function(){
+            $("#carte").removeClass("activeMenu");
+            $("#bigfile").removeClass("activeMenu");
+            $("#dico").removeClass("activeMenu");
+            $("#vecto").removeClass("activeMenu");
+            $("#vecto").addClass("activeMenu");
+        });
+
+        // Enable Bootstrap Tooltips
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+        return new bootstrap.Tooltip(tooltipTriggerEl)
+        })
+
+    </script>
+
+{% endblock %}
+
+{% block body %}
+
+    {% for flashMessage in app.flashes('error') %}
+
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <h4 class="alert-heading">Erro</h4>
+            <p>{{ flashMessage }}</p>
+        </div>
+
+    {% endfor %}
+
+    <div class="container-fluid" style="text-align:center; margin-top:30px;">
+        <h1 class="display-5" style="margin-bottom:20px;">Contours vectoriels</h1>
+        <p class="lead">Télécharger les contours vectoriels Carreau, IRIS, Commune, Département et Région au dernier référentiel (INSEE 2020).</p>
+    </div>
+
+    <div class="container-fluid" style="width:50%; margin-top:40px;">
+
+        <ul class="nav nav-tabs" id="myTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <a class="nav-link active lead" id="pack-tab" data-bs-toggle="tab" href="#pack" role="tab" aria-controls="pack" aria-selected="true">Pack</a>
+            </li>
+            <li class="nav-item" role="presentation">
+                <a class="nav-link lead" id="detail-tab" data-bs-toggle="tab" href="#detail" role="tab" aria-controls="detail" aria-selected="false">Détail</a>
+            </li>
+        </ul>
+
+        <div class="tab-content" id="myTabContent">
+            <div class="tab-pane fade show active" id="pack" role="tabpanel" aria-labelledby="pack-tab">
+
+                <p class="blackquotes" style="margin-top:30px">Les contours vectoriels Carreau, IRIS, Commune, Département et Région sont regroupés par format et système de projection.</p>
+                
+                <h2 class="display-6" style="margin-top:30px">France métropolitaine</h2>
+                <div class="accordion" id="accordion1" style="margin-bottom:50px">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="heading1">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1" aria-expanded="false" aria-controls="collapse1">
+                                <span class="lead">ESRI ShapeFile</span>
+                            </button>
+                        </h2>
+                        <div id="collapse1" class="accordion-collapse collapse" aria-labelledby="heading1" data-bs-parent="#accordion1">
+                            <div class="accordion-body">
+                                <div class="list-group">                                  
+                                    <a href="https://data.geocodeur.com/files/contours/FR - ShapeFile - EPSG-2154-Lambert93.rar" class="list-group-item list-group-item-action" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger"><i class="fas fa-file-download padding-right-10"></i><span class="badge bg-info text-dark">EPSG:2154</span> Lambert 93</a>
+                                    <a href="https://data.geocodeur.com/files/contours/FR - ShapeFile - EPSG-27572-Lambert2Etendu.rar" class="list-group-item list-group-item-action" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger"><i class="fas fa-file-download padding-right-10"></i><span class="badge bg-info text-dark">EPSG:27572</span>  Lambert 2 Etendu</a>
+                                    <a href="https://data.geocodeur.com/files/contours/FR - ShapeFile - EPSG-3857-Projection-Mondiale.rar" class="list-group-item list-group-item-action" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger"><i class="fas fa-file-download padding-right-10"></i><span class="badge bg-info text-dark">EPSG:3857</span> Google Mercator (Projection Mondiale)</a>
+                                </div>                                  
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="heading2">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2" aria-expanded="false" aria-controls="collapse2">
+                                <span class="lead">MapInfo MifMid</span>
+                            </button>
+                        </h2>
+                        <div id="collapse2" class="accordion-collapse collapse" aria-labelledby="heading2" data-bs-parent="#accordion1">
+                            <div class="accordion-body">
+                                <div class="list-group">
+                                    <a href="https://data.geocodeur.com/files/contours/FR - MifMid - EPSG-2154-Lambert93.rar" class="list-group-item list-group-item-action" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger"><i class="fas fa-file-download padding-right-10"></i><span class="badge bg-info text-dark">EPSG:2154</span> Lambert 93</a>
+                                    <a href="https://data.geocodeur.com/files/contours/FR - MifMid - EPSG-27572-Lambert2Etendu.rar" class="list-group-item list-group-item-action" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger"><i class="fas fa-file-download padding-right-10"></i><span class="badge bg-info text-dark">EPSG:27572</span> Lambert 2 Etendu</a>
+                                    <a href="https://data.geocodeur.com/files/contours/FR - MifMid - EPSG-3857-Projection-Mondiale.rar" class="list-group-item list-group-item-action" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger"><i class="fas fa-file-download padding-right-10"></i><span class="badge bg-info text-dark">EPSG:3857</span> Google Mercator (Projection Mondiale)</a>
+                                </div>                    
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="heading3">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3" aria-expanded="false" aria-controls="collapse3">
+                                <span class="lead">GeoJSON</span>
+                            </button>
+                        </h2>
+                        <div id="collapse3" class="accordion-collapse collapse" aria-labelledby="heading3" data-bs-parent="#accordion1">
+                            <div class="accordion-body">
+                                <div class="list-group">
+                                    <a href="https://data.geocodeur.com/files/contours/FR - GeoJSON - EPSG-3857-Projection-Mondiale.rar" class="list-group-item list-group-item-action" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger"><i class="fas fa-file-download padding-right-10"></i><span class="badge bg-info text-dark">EPSG:3857</span> Google Mercator (Projection Mondiale)</a>
+                                </div>                     
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="display-6">France métropolitaine + DOM</h2>
+                <div class="accordion" id="accordion2">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="heading4">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse4" aria-expanded="false" aria-controls="collapse4">
+                                <span class="lead">ESRI ShapeFile</span>
+                            </button>
+                        </h2>
+                        <div id="collapse4" class="accordion-collapse collapse" aria-labelledby="heading4" data-bs-parent="#accordion2">
+                            <div class="accordion-body">
+                                <div class="list-group">
+                                    <a href="https://data.geocodeur.com/files/contours/FR-DOM - ShapeFile - EPSG-3857-Projection-Mondiale.rar" class="list-group-item list-group-item-action" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger"><i class="fas fa-file-download padding-right-10"></i><span class="badge bg-info text-dark">EPSG:3857</span> Google Mercator (Projection Mondiale)</a>
+                                </div>                                  
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="heading5">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse5" aria-expanded="false" aria-controls="collapse5">
+                                <span class="lead">MapInfo MifMid</span>
+                            </button>
+                        </h2>
+                        <div id="collapse5" class="accordion-collapse collapse" aria-labelledby="heading5" data-bs-parent="#accordion2">
+                            <div class="accordion-body">
+                                <div class="list-group">
+                                    <a href="https://data.geocodeur.com/files/contours/FR-DOM - MifMid - EPSG-3857-Projection-Mondiale.rar" class="list-group-item list-group-item-action" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger"><i class="fas fa-file-download padding-right-10"></i><span class="badge bg-info text-dark">EPSG:3857</span> Google Mercator (Projection Mondiale)</a>
+                                </div>                    
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="heading6">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse6" aria-expanded="false" aria-controls="collapse6">
+                                <span class="lead">GeoJSON</span>
+                            </button>
+                        </h2>
+                        <div id="collapse6" class="accordion-collapse collapse" aria-labelledby="heading6" data-bs-parent="#accordion2">
+                            <div class="accordion-body">
+                                <div class="list-group">
+                                    <a href="https://data.geocodeur.com/files/contours/FR-DOM - GeoJSON - EPSG-3857-Projection-Mondiale.rar" class="list-group-item list-group-item-action" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger"><i class="fas fa-file-download padding-right-10"></i><span class="badge bg-info text-dark">EPSG:3857</span> Google Mercator (Projection Mondiale)</a>
+                                </div>                     
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            
+            </div>
+
+            <div class="tab-pane fade" id="detail" role="tabpanel" aria-labelledby="detail-tab">
+
+                <p class="blackquotes" style="margin-top:30px">Les contours vectoriels Carreau, IRIS, Commune, Département et Région sont disponibles séparément par format et système de projection.</p>
+
+                <h2 class="display-6" style="margin-top:30px">France métropolitaine</h2>
+                <div class="accordion" id="accordion3" style="margin-bottom:50px">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="heading7">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse7" aria-expanded="false" aria-controls="collapse7">
+                                <span class="lead">ESRI ShapeFile</span>
+                            </button>
+                        </h2>
+                        <div id="collapse7" class="accordion-collapse collapse" aria-labelledby="heading7" data-bs-parent="#accordion3">
+                            <div class="accordion-body">
+                                <div class="list-group">
+                               
+                                    <div class="dropdown">
+                                        <a class="btn btn-light dropdown-toggle" title="Voir les fichiers" href="#" role="button" id="dropdownMenuLink1" data-bs-toggle="dropdown" aria-expanded="false">
+                                            <span class="badge bg-info text-dark">EPSG:2154</span> Lambert 93
+                                        </a>
+                                        <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink1">                
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/CARREAU - FR - ShapeFile - EPSG-2154-Lambert93.rar"><i class="fas fa-file-download padding-right-10"></i>CARREAU</a></li>
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/IRIS - FR - ShapeFile - EPSG-2154-Lambert93.rar"><i class="fas fa-file-download padding-right-10"></i>IRIS</a></li>
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/COMMUNE - FR - ShapeFile - EPSG-2154-Lambert93.rar"><i class="fas fa-file-download padding-right-10"></i>COMMUNE</a></li>
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/DEPARTEMENT - FR - ShapeFile - EPSG-2154-Lambert93.rar"><i class="fas fa-file-download padding-right-10"></i>DEPARTEMENT</a></li>
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/REGION - FR - ShapeFile - EPSG-2154-Lambert93.rar"><i class="fas fa-file-download padding-right-10"></i>REGION</a></li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="dropdown">
+                                        <a class="btn btn-light dropdown-toggle" title="Voir les fichiers" href="#" role="button" id="dropdownMenuLink2" data-bs-toggle="dropdown" aria-expanded="false">
+                                            <span class="badge bg-info text-dark">EPSG:27572</span>  Lambert 2 Etendu
+                                        </a>
+                                        <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink2">
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/CARREAU - FR - ShapeFile - EPSG-27572-Lambert2Etendu.rar"><i class="fas fa-file-download padding-right-10"></i>CARREAU</a></li>
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/IRIS - FR - ShapeFile - EPSG-27572-Lambert2Etendu.rar"><i class="fas fa-file-download padding-right-10"></i>IRIS</a></li>
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/COMMUNE - FR - ShapeFile - EPSG-27572-Lambert2Etendu.rar"><i class="fas fa-file-download padding-right-10"></i>COMMUNE</a></li>
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/DEPARTEMENT - FR - ShapeFile - EPSG-27572-Lambert2Etendu.rar"><i class="fas fa-file-download padding-right-10"></i>DEPARTEMENT</a></li>
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/REGION - FR - ShapeFile - EPSG-27572-Lambert2Etendu.rar"><i class="fas fa-file-download padding-right-10"></i>REGION</a></li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="dropdown">
+                                        <a class="btn btn-light dropdown-toggle" title="Voir les fichiers" href="#" role="button" id="dropdownMenuLink3" data-bs-toggle="dropdown" aria-expanded="false">
+                                            <span class="badge bg-info text-dark">EPSG:3857</span> Google Mercator (Projection Mondiale)
+                                        </a>
+                                        <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink3">
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/CARREAU - FR - ShapeFile - EPSG-3857-Projection-Mondiale.rar"><i class="fas fa-file-download padding-right-10"></i>CARREAU</a></li>
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/IRIS - FR - ShapeFile - EPSG-3857-Projection-Mondiale.rar"><i class="fas fa-file-download padding-right-10"></i>IRIS</a></li>
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/COMMUNE - FR - ShapeFile - EPSG-3857-Projection-Mondiale.rar"><i class="fas fa-file-download padding-right-10"></i>COMMUNE</a></li>
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/DEPARTEMENT - FR - ShapeFile - EPSG-3857-Projection-Mondiale.rar"><i class="fas fa-file-download padding-right-10"></i>DEPARTEMENT</a></li>
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/REGION - FR - ShapeFile - EPSG-3857-Projection-Mondiale.rar"><i class="fas fa-file-download padding-right-10"></i>REGION</a></li>
+                                        </ul>
+                                    </div>                                                                                            
+                                              
+                                </div>                                  
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="heading8">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse8" aria-expanded="false" aria-controls="collapse8">
+                                <span class="lead">MapInfo MifMid</span>
+                            </button>
+                        </h2>
+                        <div id="collapse8" class="accordion-collapse collapse" aria-labelledby="heading8" data-bs-parent="#accordion3">
+                            <div class="accordion-body">
+                                <div class="list-group">
+
+                                    <div class="dropdown">
+                                        <a class="btn btn-light dropdown-toggle" title="Voir les fichiers" href="#" role="button" id="dropdownMenuLink4" data-bs-toggle="dropdown" aria-expanded="false">
+                                            <span class="badge bg-info text-dark">EPSG:2154</span> Lambert 93
+                                        </a>
+                                        <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink4">
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/CARREAU - FR - MifMid - EPSG-2154-Lambert93.rar"><i class="fas fa-file-download padding-right-10"></i>CARREAU</a></li>
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/IRIS - FR - MifMid - EPSG-2154-Lambert93.rar"><i class="fas fa-file-download padding-right-10"></i>IRIS</a></li>
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/COMMUNE - FR - MifMid - EPSG-2154-Lambert93.rar"><i class="fas fa-file-download padding-right-10"></i>COMMUNE</a></li>
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/DEPARTEMENT - FR - MifMid - EPSG-2154-Lambert93.rar"><i class="fas fa-file-download padding-right-10"></i>DEPARTEMENT</a></li>
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/REGION - FR - MifMid - EPSG-2154-Lambert93.rar"><i class="fas fa-file-download padding-right-10"></i>REGION</a></li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="dropdown">
+                                        <a class="btn btn-light dropdown-toggle" title="Voir les fichiers" href="#" role="button" id="dropdownMenuLink5" data-bs-toggle="dropdown" aria-expanded="false">
+                                            <span class="badge bg-info text-dark">EPSG:27572</span>  Lambert 2 Etendu
+                                        </a>
+                                        <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink5">
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/CARREAU - FR - MifMid - EPSG-27572-Lambert2Etendu.rar"><i class="fas fa-file-download padding-right-10"></i>CARREAU</a></li>
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/IRIS - FR - MifMid - EPSG-27572-Lambert2Etendu.rar"><i class="fas fa-file-download padding-right-10"></i>IRIS</a></li>
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/COMMUNE - FR - MifMid - EPSG-27572-Lambert2Etendu.rar"><i class="fas fa-file-download padding-right-10"></i>COMMUNE</a></li>
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/DEPARTEMENT - FR - MifMid - EPSG-27572-Lambert2Etendu.rar"><i class="fas fa-file-download padding-right-10"></i>DEPARTEMENT</a></li>
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/REGION - FR - MifMid - EPSG-27572-Lambert2Etendu.rar"><i class="fas fa-file-download padding-right-10"></i>REGION</a></li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="dropdown">
+                                        <a class="btn btn-light dropdown-toggle" title="Voir les fichiers" href="#" role="button" id="dropdownMenuLink6" data-bs-toggle="dropdown" aria-expanded="false">
+                                            <span class="badge bg-info text-dark">EPSG:3857</span> Google Mercator (Projection Mondiale)
+                                        </a>
+                                        <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink6">
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/CARREAU - FR - MifMid - EPSG-3857-Projection-Mondiale.rar"><i class="fas fa-file-download padding-right-10"></i>CARREAU</a></li>
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/IRIS - FR - MifMid - EPSG-3857-Projection-Mondiale.rar"><i class="fas fa-file-download padding-right-10"></i>IRIS</a></li>
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/COMMUNE - FR - MifMid - EPSG-3857-Projection-Mondiale.rar"><i class="fas fa-file-download padding-right-10"></i>COMMUNE</a></li>
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/DEPARTEMENT - FR - MifMid - EPSG-3857-Projection-Mondiale.rar"><i class="fas fa-file-download padding-right-10"></i>DEPARTEMENT</a></li>
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/REGION - FR - MifMid - EPSG-3857-Projection-Mondiale.rar"><i class="fas fa-file-download padding-right-10"></i>REGION</a></li>
+                                        </ul>
+                                    </div>
+
+                                </div>                    
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="heading9">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse9" aria-expanded="false" aria-controls="collapse9">
+                                <span class="lead">GeoJSON</span>
+                            </button>
+                        </h2>
+                        <div id="collapse9" class="accordion-collapse collapse" aria-labelledby="heading9" data-bs-parent="#accordion3">
+                            <div class="accordion-body">
+                                <div class="list-group">
+                                
+                                    <div class="dropdown">
+                                        <a class="btn btn-light dropdown-toggle" title="Voir les fichiers" href="#" role="button" id="dropdownMenuLink7" data-bs-toggle="dropdown" aria-expanded="false">
+                                            <span class="badge bg-info text-dark">EPSG:3857</span> Google Mercator (Projection Mondiale)
+                                        </a>
+                                        <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink7">
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/CARREAU - FR - GeoJSON - EPSG-3857-Projection-Mondiale.rar"><i class="fas fa-file-download padding-right-10"></i>CARREAU</a></li>
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/IRIS - FR - GeoJSON - EPSG-3857-Projection-Mondiale.rar"><i class="fas fa-file-download padding-right-10"></i>IRIS</a></li>
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/COMMUNE - FR - GeoJSON - EPSG-3857-Projection-Mondiale.rar"><i class="fas fa-file-download padding-right-10"></i>COMMUNE</a></li>
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/DEPARTEMENT - FR - GeoJSON - EPSG-3857-Projection-Mondiale.rar"><i class="fas fa-file-download padding-right-10"></i>DEPARTEMENT</a></li>
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/REGION - FR - GeoJSON - EPSG-3857-Projection-Mondiale.rar"><i class="fas fa-file-download padding-right-10"></i>REGION</a></li>
+                                        </ul>
+                                    </div>
+
+                                </div>                     
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="display-6">France métropolitaine + DOM</h2>
+                <div class="accordion" id="accordion4">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="heading10">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse10" aria-expanded="false" aria-controls="collapse10">
+                                <span class="lead">ESRI ShapeFile</span>
+                            </button>
+                        </h2>
+                        <div id="collapse10" class="accordion-collapse collapse" aria-labelledby="heading10" data-bs-parent="#accordion4">
+                            <div class="accordion-body">
+                                <div class="list-group">
+
+                                    <div class="dropdown">
+                                        <a class="btn btn-light dropdown-toggle" title="Voir les fichiers" href="#" role="button" id="dropdownMenuLink8" data-bs-toggle="dropdown" aria-expanded="false">
+                                            <span class="badge bg-info text-dark">EPSG:3857</span> Google Mercator (Projection Mondiale)
+                                        </a>
+                                        <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink8">
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/CARREAU - FR-DOM - ShapeFile - EPSG-3857-Projection-Mondiale.rar"><i class="fas fa-file-download padding-right-10"></i>CARREAU</a></li>
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/IRIS - FR-DOM - ShapeFile - EPSG-3857-Projection-Mondiale.rar"><i class="fas fa-file-download padding-right-10"></i>IRIS</a></li>
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/COMMUNE - FR-DOM - ShapeFile - EPSG-3857-Projection-Mondiale.rar"><i class="fas fa-file-download padding-right-10"></i>COMMUNE</a></li>
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/DEPARTEMENT - FR-DOM - ShapeFile - EPSG-3857-Projection-Mondiale.rar"><i class="fas fa-file-download padding-right-10"></i>DEPARTEMENT</a></li>
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/REGION - FR-DOM - ShapeFile - EPSG-3857-Projection-Mondiale.rar"><i class="fas fa-file-download padding-right-10"></i>REGION</a></li>
+                                        </ul>
+                                    </div>
+
+                                </div>                                  
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="heading11">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse11" aria-expanded="false" aria-controls="collapse11">
+                                <span class="lead">MapInfo MifMid</span>
+                            </button>
+                        </h2>
+                        <div id="collapse11" class="accordion-collapse collapse" aria-labelledby="heading11" data-bs-parent="#accordion4">
+                            <div class="accordion-body">
+                                <div class="list-group">
+
+                                    <div class="dropdown">
+                                        <a class="btn btn-light dropdown-toggle" title="Voir les fichiers" href="#" role="button" id="dropdownMenuLink9" data-bs-toggle="dropdown" aria-expanded="false">
+                                            <span class="badge bg-info text-dark">EPSG:3857</span> Google Mercator (Projection Mondiale)
+                                        </a>
+                                        <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink9">
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/CARREAU - FR-DOM - MifMid - EPSG-3857-Projection-Mondiale.rar"><i class="fas fa-file-download padding-right-10"></i>CARREAU</a></li>
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/IRIS - FR-DOM - MifMid - EPSG-3857-Projection-Mondiale.rar"><i class="fas fa-file-download padding-right-10"></i>IRIS</a></li>
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/COMMUNE - FR-DOM - MifMid - EPSG-3857-Projection-Mondiale.rar"><i class="fas fa-file-download padding-right-10"></i>COMMUNE</a></li>
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/DEPARTEMENT - FR-DOM - MifMid - EPSG-3857-Projection-Mondiale.rar"><i class="fas fa-file-download padding-right-10"></i>DEPARTEMENT</a></li>
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/REGION - FR-DOM - MifMid - EPSG-3857-Projection-Mondiale.rar"><i class="fas fa-file-download padding-right-10"></i>REGION</a></li>
+                                        </ul>
+                                    </div>
+
+                                </div>                    
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="heading12">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse12" aria-expanded="false" aria-controls="collapse12">
+                                <span class="lead">GeoJSON</span>
+                            </button>
+                        </h2>
+                        <div id="collapse12" class="accordion-collapse collapse" aria-labelledby="heading12" data-bs-parent="#accordion4">
+                            <div class="accordion-body">
+                                <div class="list-group">
+
+                                    <div class="dropdown">
+                                        <a class="btn btn-light dropdown-toggle" title="Voir les fichiers" href="#" role="button" id="dropdownMenuLink10" data-bs-toggle="dropdown" aria-expanded="false">
+                                            <span class="badge bg-info text-dark">EPSG:3857</span> Google Mercator (Projection Mondiale)
+                                        </a>
+                                        <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink10">
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/CARREAU - FR-DOM - GeoJSON - EPSG-3857-Projection-Mondiale.rar"><i class="fas fa-file-download padding-right-10"></i>CARREAU</a></li>
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/IRIS - FR-DOM - GeoJSON - EPSG-3857-Projection-Mondiale.rar"><i class="fas fa-file-download padding-right-10"></i>IRIS</a></li>
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/COMMUNE - FR-DOM - GeoJSON - EPSG-3857-Projection-Mondiale.rar"><i class="fas fa-file-download padding-right-10"></i>COMMUNE</a></li>
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/DEPARTEMENT - FR-DOM - GeoJSON - EPSG-3857-Projection-Mondiale.rar"><i class="fas fa-file-download padding-right-10"></i>DEPARTEMENT</a></li>
+                                            <li><a class="dropdown-item" data-bs-toggle="tooltip" data-bs-placement="left" title="Télécharger" href="https://data.geocodeur.com/files/contours/REGION - FR-DOM - GeoJSON - EPSG-3857-Projection-Mondiale.rar"><i class="fas fa-file-download padding-right-10"></i>REGION</a></li>
+                                        </ul>
+                                    </div>
+                                
+                                </div>                     
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            
+            </div>
+        </div>
+
+    </div>
+
+    <div class="clear"></div>
+    <div class="clear"></div>
+
+{% endblock %}

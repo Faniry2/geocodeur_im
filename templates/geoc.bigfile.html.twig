@@ -1,0 +1,149 @@
+{% extends 'base.html.twig' %}
+
+{% block javascripts %}
+
+    <script type="text/javascript">
+
+        // Active Class for Menu Butttons
+        $(document).ready(function(){
+            $("#carte").removeClass("activeMenu");
+            $("#bigfile").removeClass("activeMenu");
+            $("#dico").removeClass("activeMenu");
+            $("#vecto").removeClass("activeMenu");
+            $("#bigfile").addClass("activeMenu");
+        });
+
+        window.URLAjaxSendBigFile = "{{ path('ajax_file_send_bigfile') }}";
+
+    </script>
+
+{% endblock %}
+
+
+{% block body %}
+
+    {% for flashMessage in app.flashes('error') %}
+
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <h4 class="alert-heading">Erreur</h4>
+            <p>{{ flashMessage }}</p>
+        </div>
+
+    {% endfor %}
+
+
+    {% for flashMessage in app.flashes('info') %}
+
+        <div class="alert alert-info" role="alert">
+            <h4 class="flash-info">Info</h4>
+            <p>{{ flashMessage }}</p>
+        </div>
+
+    {% endfor %}
+
+    <div class="container-fluid" style="text-align:center; margin-top:30px;">
+        <h1 class="display-5" style="margin-bottom:20px;">Géocodage Batch</h1>
+        <p class="lead">Géocodage de fichiers d'adresses dont la taille est supérieure à 400 Ko</p>
+    </div>
+
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+        <symbol id="check-circle-fill" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/>
+        </symbol>
+        <symbol id="info-fill" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/>
+        </symbol>
+    </svg>
+    
+    <div class="flexContainer" style="margin-top:40px; margin-bottom:40px;">
+        <div class="accordion" id="accordion1" style="margin-bottom:50px; margin:auto;">
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingOne">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                        <svg class="bi flex-shrink-0 me-2" width="24" height="24" role="img" aria-label="Info:"><use xlink:href="#info-fill"/></svg>
+                        <span class="lead">Comment ça marche ? &nbsp;</span>
+                    </button>
+                </h2>
+                <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#accordion1">
+                    <div class="accordion-body">
+                        <div class="card mb-3" style="max-width: 540px; margin:auto;">
+                            <div class="row g-0">
+                                <div class="col-md-12">
+                                    <div class="card-body">
+                                        <h5 class="card-title" style="margin-bottom:10px">Sélectionnez un fichier CSV avec séparateur <span class="badge bg-light text-dark">;</span></h5>
+                                        <p class="card-text">Le fichier doit avoir une colonne <span class="badge bg-light text-dark">adresse</span> contenant :</p>
+                                        <p class="card-text"><small class="text-muted">
+                                            <span class="badge bg-light text-dark">Numéro de rue</span> +
+                                            <span class="badge bg-light text-dark">type de voie</span> + 
+                                            <span class="badge bg-light text-dark">Nom de voie</span> + 
+                                            <span class="badge bg-light text-dark">Code postal</span>
+                                        </small></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>                                 
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid" id="greenzone" style="padding:20px 20px;">
+
+        {% if geoc == false %}
+
+            <div class="blockquote" style="margin-bottom:20px">
+                Si votre fichier d'adresses dépasse 50 Mo :
+            </div>
+
+            <div class="lead" style="margin-bottom:20px; margin-bottom:50px;">
+                Veuillez uploader votre fichier pour que nous puissions procéder à son géocodage en batch.<br>
+                Renseignez également votre adresse email afin que nous puissions vous avertir dès la fin du géocodage.<br>
+                Vous allez recevoir un email quand le géocodage débutera avec un lien pour suivre sa progression.<br>
+            </div>
+
+            <div>
+                <form action="{{ path('ajax_file_send_bigfile') }}" method="POST" id="fomBigFile" name="fomBigFile" enctype="multipart/form-data">
+                    <div class="blockquote" style="margin-bottom:20px">
+                        J'ai déjà un compte
+                    </div>
+                    <div class="mb-3" style="width:400px; margin:auto;">
+                        <input class="form-control" type="file" id="file" name="file" required>
+                    </div>
+
+                    <div class="input-group mb-3" style="width:400px; margin:auto;">
+                        <span class="input-group-text" id="basic-addon1">@</span>
+                        <input type="text" class="form-control" placeholder="Email" aria-label="Email" aria-describedby="basic-addon1" id="mail" name="mail" size="39">
+                    </div>
+
+                    <div class="d-flex justify-content-center" style="margin-top:30px; margin-bottom:20px;">                       
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" role="switch"  id="choice" name="choice"  value="1" >
+                            <label class="form-check-label" for="choice">Obtenir le nombre d'adresses à l'IRIS, à la commune et au carreau</label>
+                        </div>
+                    </div>
+
+                    <input type="submit" id="sendMail" class="button1" value="Valider"/>
+                </form>
+                <br>
+                <hr class="my-4">
+                <br>
+                <div class="blockquote" style="margin-bottom:20px">
+                    Je n'ai pas encore de compte
+                    <br><br>
+                    <a href="{{ path('app_register') }}" >Créer mon compte</a>
+                </div>
+            </div>
+
+        {% else %}
+            <div>
+                <p class="lead" style="padding-top:15px">Votre fichier est en cours de traitement, un email va vous être envoyé</p>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <div class="clear"></div>
+
+{% endblock %}

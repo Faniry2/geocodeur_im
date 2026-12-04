@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+
+{% block body %}
+
+    <div class="container">
+        <nav class="navbar navbar-default navbar-fixed-top">
+            <div class="container">
+                <img src="{{ asset('img/logo-geocodeur.png') }}">
+                {#            <a class="navbar-left" href="javascript:history.back()" style="color: #009999">Retour</a>#}
+
+                {#            <a class="navbar-left" href="{{ path('app_logout') }}" style="color: #009999">Déconnexion</a>#}
+            </div>
+        </nav>
+
+    </div>
+
+    <div class="container-fluid">
+
+        <p>
+            S'il existe un compte correspondant à votre e-mail, un e-mail vient d'être envoyé contenant un lien que vous pouvez utiliser pour réinitialiser votre mot de passe.
+
+            Ce lien expirera dans
+
+            {{ resetToken.expirationMessageKey|trans(resetToken.expirationMessageData, 'ResetPasswordBundle') }} heure.
+        </p>
+        <p> Si vous ne recevez pas d'e-mail, veuillez vérifier votre dossier spam ou <a href="{{ path('app_forgot_password_request') }}">réessayer</a>.</p>
+
+    </div>
+
+<div class="container-fluid" style="height: 500px">
+
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends 'base.html.twig' %}
+
+{% block javascripts %}
+    <script type="text/javascript">
+
+        // Active Class for Menu Butttons
+        $(document).ready(function(){
+            $("#carte").removeClass("activeMenu");
+            $("#bigfile").removeClass("activeMenu");
+            $("#dico").removeClass("activeMenu");
+            $("#vecto").removeClass("activeMenu");
+            $("#dico").addClass("activeMenu");
+        });
+
+    </script>
+
+{% endblock %}
+
+{% block body %}
+
+    {% for flashMessage in app.flashes('error') %}
+
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <h4 class="alert-heading">Erro</h4>
+            <p>{{ flashMessage }}</p>
+        </div>
+
+    {% endfor %}
+
+    <div class="container-fluid" style="text-align:center; margin-top:30px;">
+        <h1 class="display-5" style="margin-bottom:20px;">Dictionnaire géocodage</h1>
+        <p class="lead">Liste des champs du fichier géocodé</p>
+    </div>
+
+    <div class="container-fluid" style="width:70%; margin-top:40px;">
+
+        <div class="list-group list-group-root">
+    
+            <a href="#" class="list-group-item disabled"><span class="badge bg-info">gid (ou votre champ clé)</span> : identifiant unique de chaque adresse</a>
+            <a href="#" class="list-group-item disabled"><span class="badge bg-info">latitude</span> : coordonnée géographique [Y] en degrés décimaux (EPSG:4326)</a>
+            <a href="#" class="list-group-item disabled"><span class="badge bg-info">longitude</span> : coordonnée géographique [X] en degrés décimaux (EPSG:4326)</a>
+            <a href="#" class="list-group-item disabled"><span class="badge bg-info">result_type</span> : type de résultat trouvé, renvoie une des valeurs suivantes :</a>
+            <div class="list-group">               
+                <a href="#" class="list-group-item disabled"><span class="badge bg-light text-dark">housenumber</span> : géocodage au numéro de rue</a>
+                <a href="#" class="list-group-item disabled"><span class="badge bg-light text-dark">street</span> : géocodage à la rue</a>
+                <a href="#" class="list-group-item disabled"><span class="badge bg-light text-dark">locality</span> : géocodage au lieu-dit</a>
+                <a href="#" class="list-group-item disabled"><span class="badge bg-light text-dark">municipality</span> : géocodage à la commune</a>   
+            </div> 
+            <a href="#" class="list-group-item disabled"><span class="badge bg-info">result_id</span> : identifiant de l’adresse (clef d’interopérabilité)</a>
+            <a href="#" class="list-group-item disabled"><span class="badge bg-info">result_housenumber</span> : numéro avec indice de répétition éventuel (bis, ter, A, B)</a>
+            <a href="#" class="list-group-item disabled"><span class="badge bg-info">result_street</span> : nom de la voie</a>
+            <a href="#" class="list-group-item disabled"><span class="badge bg-info">result_postcode</span> : code postal</a>
+            <a href="#" class="list-group-item disabled"><span class="badge bg-info">result_city</span> : nom de la ville</a>
+            <a href="#" class="list-group-item disabled"><span class="badge bg-info">result_context</span> : n° de département, nom de département et de région</a>
+            <a href="#" class="list-group-item disabled"><span class="badge bg-info">result_citycode</span> : code INSEE de la commune (DEPCOM)</a>
+            <a href="#" class="list-group-item disabled"><span class="badge bg-info">result_score</span> : valeur de 0 à 1 indiquant la pertinence du résultat</a>
+            <a href="#" class="list-group-item disabled"><span class="badge bg-info">result_adresse</span> : libellé complet de l'adresse trouvée par le géocodeur et utilisée pour le géocodage</a>
+            <a href="#" class="list-group-item disabled"><span class="badge bg-info">dcomiris</span> : code INSEE (5 chiffres) + code IRIS (4 chiffres)</a>
+            <a href="#" class="list-group-item disabled"><span class="badge bg-info">idinspire</span> : code du Carreau </a>           
+        </div>
+
+    </div>
+
+    <div class="clear"></div>
+
+{% endblock %}

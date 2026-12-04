@@ -1,0 +1,52 @@
+{% extends 'base.html.twig' %}
+
+{#{% block title %}Register{% endblock %}#}
+
+{% block body %}
+    {% for flashError in app.flashes('verify_email_error') %}
+        <div class="alert alert-danger" role="alert">{{ flashError }}</div>
+    {% endfor %}
+
+    {% for flashError in app.flashes('error') %}
+        <div class="alert alert-danger" role="alert">{{ flashError }}</div>
+    {% endfor %}
+
+    <div class="container-fluid" style="text-align:center; margin-top:30px;">
+        <h1 class="display-5" style="margin-bottom:20px;">S'enregistrer</h1>
+        <p class="lead">Enregistez un compte sur geocodeur.com pour profiter de toutes ses fonctionnalités</p>
+    </div>
+
+    <div class="container-fluid" id="greenzone">
+        <br>
+        {{ form_start(registrationForm) }}
+
+        <div class="input-group mb-3" style="width:400px; margin:auto;">
+            <span class="input-group-text" style="width:120px;" id="basic-addon1">Nom</span>
+            {{ form_row(registrationForm.nom, {'label':false}, { 'attr': {'class': 'form-control'} }) }}
+        </div>
+        <div class="input-group mb-3" style="width:400px; margin:auto;">
+            <span class="input-group-text" style="width:120px;" id="basic-addon1">Prénom</span>
+            {{ form_row(registrationForm.prenom, {'label':false}, { 'attr': {'class': 'form-control'} }) }}
+        </div>
+        <div class="input-group mb-3" style="width:400px; margin:auto;">
+            <span class="input-group-text" style="width:120px;" id="basic-addon1">Société</span>
+            {{ form_row(registrationForm.societe, {'label':false}, { 'attr': {'class': 'form-control'} }) }}
+        </div>
+        <div class="input-group mb-3" style="width:400px; margin:auto;">
+            <span class="input-group-text" style="width:120px;" id="basic-addon1">@mail</span>
+            {{ form_row(registrationForm.email, {'label':false}, { 'attr': {'class': 'form-control'} }) }}
+        </div>       
+        <div class="input-group mb-3" style="width:400px; margin:auto;">
+            <span class="input-group-text" style="width:120px;" id="basic-addon1">Mot de passe</span>
+            {{ form_row(registrationForm.plainPassword, {'label':false}, { 'attr': {'class': 'form-control'} }) }}
+        </div>
+
+        <br>
+        <button type="submit" class="button1">Valider</button>
+        {{ form_end(registrationForm) }}
+        <br>
+    </div>
+
+    <div class="clear"></div>
+
+{% endblock %}
